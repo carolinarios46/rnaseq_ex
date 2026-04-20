@@ -1,0 +1,13 @@
+name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
+metadata|stem|967f9b8e1f21ee6c|38cd112145b79b6c|2c530c1562a7fbd1|1529494452||t20563.3024641329s|s312b|312|rds|local|vector|||0.902||
+counts|stem|34de5e3c123a7017|f8034c5bcb3ae2d2|2c530c1562a7fbd1|-311448741||t20563.3024655526s|s12374b|12374|rds|local|vector|||0.05||
+de_results|stem|2fca85ce9a781319|27606e44a58b6b21|a08e90fb25138976|-108210193||t20563.3024978334s|s45266b|45266|rds|local|vector|||2.729|Setting row names on a tibble is deprecated.. some variables in design formula are characters, converting to factors|
+make_volcano|function|8a82a9520146c3cd
+volcano|stem|eb3af6525a7e36d5|0fb7b1a571e3a5e9|9cd3a90b82e39b70|-755832956||t20563.3048288418s|s70b|70|rds|local|vector|||0.028||
+make_heatmap_plot|function|e3e26d07772bc205
+run_deseq|function|3a1093684ca82ec1
+make_heatmap|function|e3e26d07772bc205
+make_heatmap_data|function|478be2a980119d0f
+dds|stem|479415f1dc5e0fd8|27606e44a58b6b21|2231a3587a2bb4dd|403528364||t20563.7459247938s|s635239b|635239|rds|local|vector|||1.309|Setting row names on a tibble is deprecated.. some variables in design formula are characters, converting to factors|
+heatmap_mat|stem|26d289617a22ba04|28174beee7573810|429778c1dce4468b|715573600||t20563.745930563s|s1106b|1106|rds|local|vector|||0.468||
+heatmap_plot|stem|397fdfa9d7653093|49d84c70800670d7|4aaec030bf885807|1567325850|output/heatmap.png|t20563.7459327781s|s35586b|35586|file|local|vector|||0.158||

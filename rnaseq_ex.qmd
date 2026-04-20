@@ -1,0 +1,70 @@
+---
+title: "rnaseq_ex"
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+```{r}
+1 + 1
+```
+
+```{r}
+proj_dir <- "/Users/carolinarios/Documents/rnaseq_ex"
+data_dir <- file.path(proj_dir, "data")
+plot_dir <- file.path(proj_dir, "plots")
+
+# Create data and plot directory if missing
+dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+```{r}
+set.seed(123)
+
+n_genes <- 1000
+n_samples <- 6
+
+# Conditions
+condition <- rep(c("control", "treated"), each = 3)
+
+# Baseline expression levels
+base_mean <- rpois(n_genes, lambda = 50)
+
+# Simulate counts
+counts <- matrix(nrow = n_genes, ncol = n_samples)
+
+for (i in 1:n_genes) {
+  for (j in 1:n_samples) {
+    mu <- base_mean[i]
+    
+    # Add differential expression for some genes
+    if (i <= 100 && condition[j] == "treated") {
+      mu <- mu * 2  # upregulated genes
+    }
+    
+    counts[i, j] <- rnbinom(1, mu = mu, size = 10)
+  }
+}
+
+# Add gene/sample names
+rownames(counts) <- paste0("Gene", 1:n_genes)
+colnames(counts) <- paste0("Sample", 1:n_samples)
+
+counts <- as.data.frame(counts)
+counts$gene <- rownames(counts)
+counts <- counts[, c("gene", paste0("Sample", 1:n_samples))]
+```
+
+```{r}
+metadata <- data.frame(
+  sample = paste0("Sample", 1:6),
+  condition = condition
+)
+```
+
+```{r}
+write.csv(counts, "data/counts.csv", row.names = FALSE)
+write.csv(metadata, "data/metadata.csv", row.names = FALSE)
+```
