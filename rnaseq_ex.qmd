@@ -2,13 +2,7 @@
 title: "rnaseq_ex"
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-```{r}
-1 + 1
-```
+# I'm changing something
 
 ```{r}
 proj_dir <- "/Users/carolinarios/Documents/rnaseq_ex"
